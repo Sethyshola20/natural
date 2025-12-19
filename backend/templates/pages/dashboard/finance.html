@@ -1,0 +1,101 @@
+{% extends "layouts/dashboard.html" %}
+
+{% block dashboard_title %}Finance & ROI{% endblock %}
+
+{% block content %}
+<div class="space-y-8">
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+        <div class="card p-6 border-white/5 bg-gradient-to-br from-card to-dark">
+            <p class="text-xs font-bold text-slate-500 uppercase tracking-widest mb-1">Budget Total</p>
+            <h3 class="text-3xl font-black text-white">{{ total_cost|floatformat:0 }}€</h3>
+            {% if evolution > 0 %}
+            <div class="mt-2 flex items-center text-xs text-emerald-400">
+                <svg class="w-3 h-3 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path d="M5 10l7-7m0 0l7 7m-7-7v18" stroke-linecap="round" stroke-linejoin="round"
+                        stroke-width="2" />
+                </svg>
+                <span>{{ evolution|floatformat:0 }}% vs mois dernier</span>
+            </div>
+
+            {% elif evolution == 0 %}
+            <div class="mt-2 flex items-center text-xs text-slate-400">
+                <span>— vs mois dernier</span>
+            </div>
+
+            {% else %}
+            <div class="mt-2 flex items-center text-xs text-rose-400">
+                <svg class="w-3 h-3 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path d="M19 13l-7-7m0 0l-7 7m7-7v18" stroke-linecap="round" stroke-linejoin="round"
+                        stroke-width="2" />
+                </svg>
+                <span>{{ evolution|floatformat:0 }}% vs mois dernier</span>
+            </div>
+            {% endif %}
+
+        </div>
+        <div class="card p-6 border-white/5">
+            <p class="text-xs font-bold text-slate-500 uppercase tracking-widest mb-1">Coût par Terrain</p>
+            <h3 class="text-3xl font-black text-white">{{ avg_cost_per_pitch|floatformat:0 }}€</h3>
+        </div>
+        <div class="card p-6 border-white/5">
+            <p class="text-xs font-bold text-slate-500 uppercase tracking-widest mb-1">Efficacité Eau</p>
+            <h3 class="text-3xl font-black text-blue-400">88%</h3>
+        </div>
+        <div class="card p-6 border-white/5">
+            <p class="text-xs font-bold text-slate-500 uppercase tracking-widest mb-1">ROI Prévu (NPV)</p>
+            <h3 class="text-3xl font-black text-emerald-400">+4.2x</h3>
+        </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <div class="lg:col-span-2 card p-8 border-white/5">
+            <h3 class="text-xl font-bold mb-8">Répartition des Coûts</h3>
+            <div class="space-y-6">
+                {% for item in category_data %}
+                <div class="space-y-2">
+                    <div class="flex justify-between items-end">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-3 h-3 rounded-full bg-{{ item.color }}"></div>
+                            <span class="font-bold text-white">{{ item.label }}</span>
+                        </div>
+                        <div class="text-right">
+                            <span class="text-sm font-bold text-white">{{ item.total|floatformat:0 }}€</span>
+                            <span class="text-xs text-slate-500 ml-2">{{ item.percent }}%</span>
+                        </div>
+                    </div>
+                    <div class="h-3 w-full bg-white/5 rounded-full overflow-hidden">
+                        <div class="h-full bg-{{ item.color }} rounded-full" style="width: {{ item.percent }}%"></div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="card p-8 border-white/5 bg-white/5 flex flex-col justify-between">
+            <div>
+                <h3 class="text-xl font-bold mb-2">Index de Rentabilité</h3>
+                <p class="text-sm text-slate-400 mb-8">Calculé sur la base de la santé du gazon vs investissement.</p>
+
+                <div class="flex justify-center items-center py-8">
+                    <div class="relative w-40 h-40 flex items-center justify-center">
+                        <svg class="absolute inset-0 w-full h-full -rotate-90">
+                            <circle cx="80" cy="80" r="70" fill="none" stroke="rgba(255,255,255,0.05)"
+                                stroke-width="12"></circle>
+                            <circle cx="80" cy="80" r="70" fill="none" stroke="#10b981" stroke-width="12"
+                                stroke-dasharray="440" stroke-dashoffset="110"></circle>
+                        </svg>
+                        <span class="text-4xl font-black text-white">A+</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="p-4 bg-emerald-400/10 rounded-2xl border border-emerald-400/20">
+                <p class="text-xs text-emerald-400 leading-relaxed font-medium">
+                    Optimisation recommandée : Augmenter la fertilisation de 5% sur le Vélodrome pour réduire les coûts
+                    de réparation futurs.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

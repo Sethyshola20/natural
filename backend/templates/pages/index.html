@@ -1,0 +1,11 @@
+{% extends "layouts/main.html" %}
+
+{% block content %}
+<div hx-get="/components/hero/" hx-trigger="load" hx-swap="outerHTML"></div>
+
+<div hx-get="/components/features/" hx-trigger="load" hx-swap="outerHTML"></div>
+
+{% if trigger_login %}
+<div hx-get="/components/login_form/" hx-trigger="load" hx-target="#auth-modal"></div>
+{% endif %}
+{% endblock %}

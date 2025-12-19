@@ -1,0 +1,24 @@
+{% extends "layouts/base.html" %}
+
+{% block layout %}
+<div class="flex h-screen overflow-hidden">
+    {% include "components/sidebar.html" %}
+
+    <div class="flex-1 flex flex-col min-w-0 overflow-hidden bg-dark">
+        <header class="h-16 border-b border-white/5 flex items-center justify-between px-8 bg-card/50 backdrop-blur-md">
+            <h1 class="text-xl font-bold bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
+                {% block dashboard_title %}Dashboard{% endblock %}
+            </h1>
+            <div class="flex items-center space-x-4">
+                <span class="text-sm text-slate-400">Bienvenue, {{ user.username }}</span>
+                <button hx-get="/api/v1/logout/" hx-target="body"
+                    class="text-sm text-slate-400 hover:text-red-400">Déconnexion</button>
+            </div>
+        </header>
+
+        <main class="flex-1 overflow-y-auto p-8">
+            {% block content %}{% endblock %}
+        </main>
+    </div>
+</div>
+{% endblock %}

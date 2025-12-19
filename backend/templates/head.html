@@ -1,0 +1,36 @@
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gazon | Plateforme de R&D Financière</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+    tailwind.config = {
+        theme: {
+            extend: {
+                colors: {
+                    dark: '#0a0b0d',
+                    card: '#16181d',
+                    primary: '#22c55e',
+                    secondary: '#10b981',
+                },
+                fontFamily: {
+                    sans: ['Inter', 'system-ui', 'sans-serif'],
+                },
+            }
+        }
+    }
+</script>
+
+<style type="text/tailwindcss">
+    @layer base {
+        body { @apply bg-dark text-slate-50 antialiased; }
+    }
+    @layer components {
+        .btn-primary { @apply px-6 py-2.5 bg-gradient-to-r from-primary to-secondary text-white font-semibold rounded-lg shadow-lg hover:scale-105 transition-transform duration-200; }
+        .btn-secondary { @apply px-6 py-2.5 bg-white/5 text-white font-semibold rounded-lg hover:bg-white/10 transition-colors duration-200; }
+        .card { @apply bg-card border border-white/5 rounded-2xl p-8 hover:border-primary/50 transition-colors duration-300; }
+    }
+</style>
+
+<script src="/static/js/htmx.min.js"></script>
+<link rel="stylesheet" href="/static/css/styles.css">

@@ -1,0 +1,94 @@
+{% extends "layouts/dashboard.html" %}
+
+{% block dashboard_title %}Moteur de Calcul R&D{% endblock %}
+
+{% block content %}
+<div class="space-y-8">
+    <div
+        class="card p-6 border-white/5 bg-gradient-to-r from-emerald-500/10 to-transparent flex items-center justify-between">
+        <div class="flex items-center space-x-4">
+            <div class="w-3 h-3 bg-emerald-400 rounded-full animate-pulse"></div>
+            <div>
+                <h3 class="font-bold text-white">Moteur de Calcul R&D v1.1</h3>
+                <p class="text-xs text-slate-400 font-mono tracking-tighter">Status: LISTENING ON PORT 8080</p>
+            </div>
+        </div>
+        <div class="px-4 py-2 bg-emerald-400/20 text-emerald-400 rounded-lg text-xs font-bold uppercase">
+            Haute Performance OK
+        </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <div class="card p-8 border-white/5 space-y-6">
+            <h3 class="text-xl font-bold">Lancer une Simulation Monte Carlo</h3>
+            <p class="text-sm text-slate-400">Prédisez la santé de votre gazon sur 30 jours face aux aléas climatiques.
+            </p>
+
+            <form hx-post="/api/v1/run-sim/" hx-target="#sim-result" class="space-y-4">
+                {% csrf_token %}
+                <div class="space-y-2">
+                    <label class="block text-sm font-medium text-slate-300">Terrain cible</label>
+                    <select name="pitch_id"
+                        class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-primary">
+                        {% for pitch in pitches %}
+                        <option value="{{ pitch.id }}">{{ pitch.name }} (GHI: {{ pitch.grass_health_index }})</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <button type="submit"
+                    class="w-full btn-primary py-4 font-bold flex items-center justify-center space-x-2">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path d="M13 10V3L4 14h7v7l9-11h-7z" stroke-linecap="round" stroke-linejoin="round"
+                            stroke-width="2" />
+                    </svg>
+                    <span>Executer Simulation</span>
+                </button>
+            </form>
+
+            <div id="sim-result"></div>
+        </div>
+
+        <div class="card p-8 border-white/5 space-y-6">
+            <h3 class="text-xl font-bold">Calculateur NPV (ROI)</h3>
+            <p class="text-sm text-slate-400">Estimez la rentabilité à long terme de vos investissements.</p>
+
+            <form hx-post="/api/v1/run-npv/" hx-target="#npv-result" class="space-y-4">
+                {% csrf_token %}
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="space-y-2">
+                        <label class="text-xs font-bold text-slate-500 uppercase">Investissement (€)</label>
+                        <input type="number" name="investment" value="500000"
+                            class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-2">
+                    </div>
+                    <div class="space-y-2">
+                        <label class="text-xs font-bold text-slate-500 uppercase">Maintenance/an (€)</label>
+                        <input type="number" name="maintenance" value="80000"
+                            class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-2">
+                    </div>
+                    <div class="space-y-2">
+                        <label class="text-xs font-bold text-slate-500 uppercase">Revenu/an (€)</label>
+                        <input type="number" name="revenue" value="200000"
+                            class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-2">
+                    </div>
+                    <div class="space-y-2">
+                        <label class="text-xs font-bold text-slate-500 uppercase">Durée (Années)</label>
+                        <input type="number" name="years" value="10"
+                            class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-2">
+                    </div>
+                </div>
+                <button type="submit"
+                    class="w-full bg-blue-500 hover:bg-blue-600 text-white py-4 rounded-2xl font-bold flex items-center justify-center space-x-2 transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path
+                            d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"
+                            stroke-linecap="round" stroke-linejoin="round" stroke-width="2" />
+                    </svg>
+                    <span>Vérifier la Rentabilité</span>
+                </button>
+            </form>
+
+            <div id="npv-result"></div>
+        </div>
+    </div>
+</div>
+{% endblock %}

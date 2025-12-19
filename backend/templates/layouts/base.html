@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+
+<head>
+    {% include "head.html" %}
+    {% block extra_head %}{% endblock %}
+</head>
+
+<body class="bg-dark text-slate-50 antialiased font-sans">
+    {% block layout %}{% endblock %}
+
+    <div id="auth-modal" class="fixed inset-0 z-[100] hidden"></div>
+
+    {% block extra_js %}{% endblock %}
+</body>
+
+</html>

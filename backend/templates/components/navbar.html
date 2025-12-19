@@ -1,0 +1,20 @@
+<nav class="sticky top-0 z-50 h-20 flex items-center border-b border-white/5 backdrop-blur-md">
+    <div class="container mx-auto px-6 flex justify-between items-center w-full">
+        <a href="/" class="text-2xl font-extrabold tracking-tight">
+            Natural<span class="text-primary">Grass</span>
+        </a>
+        <ul class="hidden md:flex items-center space-x-8">
+            <li><a href="#features" class="text-slate-400 hover:text-primary transition-colors">Features</a></li>
+            <li><a href="/dashboard/" class="text-slate-400 hover:text-primary transition-colors">Dashboard</a></li>
+            {% if user.is_authenticated %}
+            <li><span class="text-slate-400">Hello, {{ user.username }}</span></li>
+            <li><a href="#" hx-get="/api/v1/logout/" hx-target="body"
+                    class="text-slate-400 hover:text-red-400 transition-colors">Logout</a></li>
+            {% else %}
+            <li><a href="#" hx-get="/auth/login_form/" hx-target="#auth-modal" hx-trigger="click"
+                    class="text-slate-400 hover:text-primary transition-colors">Login</a></li>
+            {% endif %}
+            <li><a href="#contact" class="btn-primary">Get Started</a></li>
+        </ul>
+    </div>
+</nav>
